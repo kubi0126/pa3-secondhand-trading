@@ -32,11 +32,14 @@ def fmt(value: datetime | None) -> str | None:
 
 
 def parse(value: str | None) -> datetime | None:
-    """把数据库字符串转回 datetime。"""
+    """把数据库字符串转回 datetime；格式非法时抛出 ValidationError。"""
 
     if not value:
         return None
-    return datetime.strptime(value, DATETIME_FORMAT)
+    try:
+        return datetime.strptime(value, DATETIME_FORMAT)
+    except (TypeError, ValueError) as exc:
+        raise ValidationError("时间格式不正确") from exc
 
 
 def hours_later(base: datetime, hours: int) -> datetime:
@@ -50,7 +53,10 @@ def seconds_later(base: datetime, seconds: int) -> datetime:
 def human_time(value: str | None) -> str:
     """界面展示用：去掉毫秒。"""
 
-    parsed = parse(value)
+    try:
+        parsed = parse(value)
+    except ValidationError:
+        return "-"
     if parsed is None:
         return "-"
     return parsed.strftime("%Y-%m-%d %H:%M")
@@ -59,7 +65,10 @@ def human_time(value: str | None) -> str:
 def remaining_text(expire_at: str | None, current: datetime | None = None) -> str:
     """把到期时间显示为“剩余 x 小时 y 分”。"""
 
-    parsed = parse(expire_at)
+    try:
+        parsed = parse(expire_at)
+    except ValidationError:
+        return "-"
     if parsed is None:
         return "-"
     delta = parsed - (current or now())

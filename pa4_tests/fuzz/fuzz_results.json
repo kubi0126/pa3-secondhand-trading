@@ -1,0 +1,50 @@
+{
+  "tool": "Hypothesis 6.173.2 (property-based / fuzz testing)",
+  "targets": [
+    "human_time",
+    "remaining_text",
+    "money",
+    "parse_page"
+  ],
+  "strategy": "st.text() 随机字符串，find() 自动最小化反例",
+  "settings": {
+    "max_examples": 1000,
+    "derandomize": true,
+    "deadline": null
+  },
+  "generated_at": "2026-12-13T17:22:28",
+  "crashes": [
+    {
+      "target": "human_time",
+      "value": "0",
+      "exception": "ValueError",
+      "traceback": [
+        "                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"C:\\Users\\尹照达\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\_strptime.py\", line 333, in _strptime",
+        "    raise ValueError(\"time data %r does not match format %r\" %",
+        "ValueError: time data '0' does not match format '%Y-%m-%d %H:%M:%S.%f'"
+      ]
+    },
+    {
+      "target": "remaining_text",
+      "value": "0",
+      "exception": "ValueError",
+      "traceback": [
+        "                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"C:\\Users\\尹照达\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\_strptime.py\", line 333, in _strptime",
+        "    raise ValueError(\"time data %r does not match format %r\" %",
+        "ValueError: time data '0' does not match format '%Y-%m-%d %H:%M:%S.%f'"
+      ]
+    }
+  ],
+  "no_crash_found": [
+    {
+      "target": "money",
+      "reason": "NoSuchExample"
+    },
+    {
+      "target": "parse_page",
+      "reason": "NoSuchExample"
+    }
+  ]
+}

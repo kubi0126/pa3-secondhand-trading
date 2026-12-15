@@ -53,7 +53,8 @@ class Database:
             yield connection
             connection.execute("COMMIT")
         except Exception:
-            connection.execute("ROLLBACK")
+            if connection.in_transaction:
+                connection.execute("ROLLBACK")
             raise
         finally:
             connection.close()
@@ -94,5 +95,6 @@ def transaction() -> Iterator[sqlite3.Connection]:
         yield connection
         connection.execute("COMMIT")
     except Exception:
-        connection.execute("ROLLBACK")
+        if connection.in_transaction:
+            connection.execute("ROLLBACK")
         raise

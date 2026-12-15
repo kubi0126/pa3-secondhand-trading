@@ -1,0 +1,11 @@
+{
+  "target": "human_time",
+  "value": "0",
+  "exception": "ValueError",
+  "traceback": [
+    "                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"C:\\Users\\尹照达\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\_strptime.py\", line 333, in _strptime",
+    "    raise ValueError(\"time data %r does not match format %r\" %",
+    "ValueError: time data '0' does not match format '%Y-%m-%d %H:%M:%S.%f'"
+  ]
+}

@@ -27,3 +27,7 @@ jobs:
       - name: Run tests with pytest
         working-directory: code
         run: python -m pytest
+
+      - name: Run PA4 tests
+        working-directory: pa4_tests
+        run: python -m pytest test_unit_utils.py test_integration.py test_transaction_regression.py fuzz_web.py fuzz_utils.py -q

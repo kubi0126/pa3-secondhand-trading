@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import secrets
 from pathlib import Path
 
 CODE_DIR = Path(__file__).resolve().parent.parent
@@ -12,7 +13,9 @@ DEFAULT_DB = CODE_DIR / "var" / "secondhand.db"
 class Config:
     """默认配置，测试时可通过 create_app(config) 覆盖。"""
 
-    SECRET_KEY = os.environ.get("SECONDHAND_SECRET", "dev-secret-please-change")
+    # 不提供环境变量时生成一次性随机密钥，避免源码中公开可预测的会话签名密钥；
+    # 生产/多进程部署应显式设置 SECONDHAND_SECRET 以固定密钥。
+    SECRET_KEY = os.environ.get("SECONDHAND_SECRET") or secrets.token_hex(32)
     DATABASE = os.environ.get("SECONDHAND_DB", str(DEFAULT_DB))
     TESTING = False
     CSRF_ENABLED = True
